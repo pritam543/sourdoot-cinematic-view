@@ -206,9 +206,8 @@ export default function SolarScrollCanvas({
 
       {/* Light Sunlit Preloader */}
       <div
-        className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f8f7f2] text-[#0f1f18] transition-opacity duration-700 ${
-          isLoaded ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}
+        className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f8f7f2] text-[#0f1f18] transition-opacity duration-700 ${isLoaded ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
       >
         <div className="mb-2 text-xs font-semibold uppercase tracking-[0.35em] text-amber-600">
           SOURDOOT · MSKVA ECO ENERGY

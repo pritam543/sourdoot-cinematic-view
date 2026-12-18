@@ -1,160 +1,193 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SolarScrollCanvas from "@/components/SolarScrollCanvas";
-import NavbarHero from "@/components/NavbarHero";
-import SolarTimelineOverlays from "@/components/SolarTimelineOverlays";
-import { useLenisScroll } from "@/hooks/useLenisScroll";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const TOTAL_FRAMES = 984;
+import React, { useCallback, useState } from "react";
+import SourdootFogHero from "@/components/SourdootFogHero";
+import SourdootTowerRide from "@/components/SourdootTowerRide";
 
 const PRODUCTS = [
   {
-    category: "Industrial & Commercial",
+    category: "Industrial Solar",
     title: "Industrial Solar Systems",
     price: "₹28,500",
     originalPrice: "₹30,000",
     description:
-      "High-capacity industrial and commercial solar plants engineered for factories, warehouses, and institutions in Indore.",
-    badge: "Featured",
+      "Heavy-duty industrial rooftop solar plants engineered for factories, mills, and warehouses across Indore & MP.",
+    badge: "Top Pick",
   },
   {
-    category: "On-Grid & Off-Grid",
-    title: "Rooftop Solar Solutions",
-    price: "Custom Quote",
-    originalPrice: "",
+    category: "Commercial Solar",
+    title: "Commercial Solar Systems",
+    price: "₹32,000",
+    originalPrice: "₹35,000",
     description:
-      "Complete rooftop solar solutions for both on-grid and off-grid applications, empowering homes and businesses to cut electricity costs.",
-    badge: "Popular",
+      "High-ROI commercial solar power plants built for offices, hospitals, schools, and showrooms.",
+    badge: "Best Value",
   },
   {
-    category: "Residential Lighting",
-    title: "Solar Home Lighting Systems",
-    price: "Enquire Now",
-    originalPrice: "",
+    category: "On-Grid Systems",
+    title: "SOLAR ON GRID SYSTEM",
+    price: "₹1,80,000",
+    originalPrice: "₹1,95,000",
     description:
-      "State-of-the-art solar home lighting systems offering a reliable and energy-efficient source of clean light for homes.",
-    badge: "Manufactured in Indore",
+      "Grid-tied rooftop solar system eligible for PM Surya Ghar Muft Bijli Yojana subsidy up to ₹78,000.",
+    badge: "₹78,000 Subsidy",
   },
   {
-    category: "Public Infrastructure",
-    title: "Solar Street Lights",
-    price: "Enquire Now",
-    originalPrice: "",
+    category: "Off-Grid Systems",
+    title: "Solar Off Grid System",
+    price: "₹85,000",
+    originalPrice: "₹95,000",
     description:
-      "Durable, dusk-to-dawn solar street lights harnessing solar energy for streets, campuses, and industrial layouts.",
-    badge: "Weatherproof",
-  },
-  {
-    category: "Agriculture & Domestic",
-    title: "Solar Water Pump",
-    price: "Enquire Now",
-    originalPrice: "",
-    description:
-      "Efficient water pumping solutions powered by solar energy, ideal for agricultural irrigation and domestic water supply.",
-    badge: "High Output",
+      "Complete battery-backed off-grid solar system for uninterrupted 24/7 power in areas with frequent cuts.",
+    badge: "Battery Backup",
   },
   {
     category: "Power Electronics",
-    title: "Charge Controller Unit",
-    price: "Enquire Now",
-    originalPrice: "",
+    title: "Solar Inverter",
+    price: "₹19,500",
+    originalPrice: "₹22,000",
     description:
-      "Precision charge controller units that regulate voltage and prevent overcharging or deep discharging for optimal battery life.",
-    badge: "In-House Tech",
+      "High-efficiency solar inverter engineered for stable AC output, smart MPPT tracking, and long life.",
+    badge: "High Efficiency",
   },
   {
-    category: "Thermal & Electrical",
-    title: "Solar Water Heater & Electricals",
-    price: "Enquire Now",
+    category: "Public Lighting",
+    title: "Solar Street Light",
+    price: "₹3,140",
+    originalPrice: "₹3,500",
+    description:
+      "All-weather dusk-to-dawn solar street lights for colonies, highways, farms, and industrial campuses.",
+    badge: "Weatherproof",
+  },
+  {
+    category: "Mounting Structure",
+    title: "Solar Stand",
+    price: "₹3,000",
+    originalPrice: "₹5,000",
+    description:
+      "Corrosion-resistant heavy galvanized solar panel mounting structures for rooftop stability.",
+    badge: "Heavy Duty",
+  },
+  {
+    category: "Safety & Protection",
+    title: "Electric Panel (ACDB / DCDB)",
+    price: "₹1,200",
+    originalPrice: "₹1,250",
+    description:
+      "Premium ACDB & DCDB protection boxes with fire-protection safety for reliable solar operation.",
+    badge: "Fire Protected",
+  },
+  {
+    category: "Custom EPC Solutions",
+    title: "Zero Export & DG Sync On-Grid",
+    price: "Custom Quote",
     originalPrice: "",
     description:
-      "High-efficiency solar water heaters and specialized solar electrical components built for long-term reliability.",
-    badge: "Eco Series",
+      "Advanced Solar On-Grid systems with Zero Export Device and Diesel Generator (DG) synchronization.",
+    badge: "Industrial EPC",
+  },
+  {
+    category: "Residential",
+    title: "Residential Solar System",
+    price: "Custom Quote",
+    originalPrice: "",
+    description:
+      "Tailored rooftop solar systems for homes in Indore, Khirkiya, Harda & Shajapur with full net-metering.",
+    badge: "PM Surya Ghar",
+  },
+  {
+    category: "Agriculture",
+    title: "Solar Water Pumps",
+    price: "Custom Quote",
+    originalPrice: "",
+    description:
+      "Reliable solar-powered water pumping systems ideal for agricultural irrigation and domestic supply.",
+    badge: "Zero Bill",
+  },
+  {
+    category: "Solar Essentials",
+    title: "Solar Cell & Solar Lantern",
+    price: "Custom Quote",
+    originalPrice: "",
+    description:
+      "Portable solar lanterns and high-efficiency solar cells manufactured for rural and domestic backup.",
+    badge: "Made in Indore",
+  },
+];
+
+const LATEST_UPDATES = [
+  {
+    date: "Nov 20, 2026",
+    tag: "Commissioned",
+    title: "Successfully Commissioned Residential Solar System",
+    description:
+      "Another clean-energy rooftop installation powered on, helping homeowners slash monthly electricity bills.",
+  },
+  {
+    date: "Nov 4, 2026",
+    tag: "Khirkiya Project",
+    title: "5KW Rooftop Solar Plant — Khirkiya",
+    description:
+      "High-generation 5KW on-grid solar plant successfully delivered and commissioned in Khirkiya.",
+  },
+  {
+    date: "Oct 28, 2026",
+    tag: "Safety Launch",
+    title: "SOURDOOT Premium ACDB & DCDB Box With Fire Protection",
+    description:
+      "सोलर सिस्टम की सुरक्षा के लिए एक बेहतर कदम — upgraded fire-protected distribution boxes for maximum plant safety.",
+  },
+  {
+    date: "Feb 19, 2026",
+    tag: "Shajapur Client",
+    title: "शाजापुर में श्रीमती पवित्रा जाधव ने अपनाया सौरदूत सोलर!",
+    description:
+      "Expanding clean solar adoption across Shajapur with trusted installation and dedicated after-sales support.",
+  },
+  {
+    date: "Feb 18, 2026",
+    tag: "Award",
+    title: "Awarded as Solar EPC Company for Best Work in Harda District",
+    description:
+      "Recognized for excellence in residential, commercial, and industrial solar rooftop installations across Harda, Khirkiya & Indore.",
+  },
+  {
+    date: "Feb 18, 2026",
+    tag: "Govt Subsidy",
+    title: "3KW Solar Plant — ₹78,000 Subsidy Under PM Surya Ghar",
+    description:
+      "Complete end-to-end subsidy filing, net-metering, and installation support for eligible homeowners.",
+  },
+];
+
+const PROJECT_HIGHLIGHTS = [
+  {
+    capacity: "80 kW",
+    type: "Industrial Solar System",
+    location: "Indore, MP",
+    note: "Large-scale industrial rooftop solar plant engineered and commissioned by Sourdoot Indore.",
+  },
+  {
+    capacity: "5 kW",
+    type: "On-Grid Rooftop Solar",
+    location: "Khirkiya, MP",
+    note: "Complete residential/commercial 5KW grid-tied installation with net metering.",
+  },
+  {
+    capacity: "3 kW",
+    type: "PM Surya Ghar Subsidy Plant",
+    location: "Indore / Harda / Shajapur",
+    note: "Eligible for up to ₹78,000 government subsidy with Sourdoot end-to-end support.",
   },
 ];
 
 export default function HomePage() {
-  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
-  const currentFrameRef = useRef<number>(0);
-  const lastUiProgressRef = useRef<number>(0);
-
-  const [isReady, setIsReady] = useState<boolean>(false);
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [newsletterEmail, setNewsletterEmail] = useState<string>("");
   const [subscribed, setSubscribed] = useState<boolean>(false);
 
-  const lenisRef = useLenisScroll(isReady);
-
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: container,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.15,
-        onUpdate: (self) => {
-          const p = self.progress;
-
-          const nextFrame = Math.min(
-            TOTAL_FRAMES - 1,
-            Math.max(0, Math.floor(p * (TOTAL_FRAMES - 1)))
-          );
-          currentFrameRef.current = nextFrame;
-
-          if (Math.abs(p - lastUiProgressRef.current) > 0.002) {
-            lastUiProgressRef.current = p;
-            setScrollProgress(p);
-          }
-        },
-      });
-    }, container);
-
-    return () => {
-      ctx.revert();
-    };
+  const handleJumpToSection = useCallback((sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   }, []);
-
-  const handleNavigateToProgress = useCallback(
-    (targetProgress: number) => {
-      const container = scrollContainerRef.current;
-      if (!container) return;
-
-      const rect = container.getBoundingClientRect();
-      const containerTop = window.scrollY + rect.top;
-      const scrollableDistance = container.offsetHeight - window.innerHeight;
-      const targetScrollY =
-        containerTop +
-        scrollableDistance * Math.min(Math.max(targetProgress, 0), 1);
-
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(targetScrollY, { duration: 1.4 });
-      } else {
-        window.scrollTo({ top: targetScrollY, behavior: "smooth" });
-      }
-    },
-    [lenisRef]
-  );
-
-  const handleJumpToSection = useCallback(
-    (sectionId: string) => {
-      const el = document.getElementById(sectionId);
-      if (!el) return;
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(el, { duration: 1.4 });
-      } else {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    },
-    [lenisRef]
-  );
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -165,129 +198,162 @@ export default function HomePage() {
 
   return (
     <main className="relative min-h-screen bg-[#f8f7f2] text-[#0f1f18] selection:bg-amber-400 selection:text-[#0f1f18]">
-      {/* 1. Full 1080p HD Hardware-Accelerated 120FPS Canvas + Light Preloader */}
-      <SolarScrollCanvas
-        totalFrames={TOTAL_FRAMES}
-        currentFrameRef={currentFrameRef}
-        onReady={() => setIsReady(true)}
-      />
+      {/* 1. WebGL2 Morning / Night Fog Hero (SOURDOOT Branding) */}
+      <SourdootFogHero onJumpToSection={handleJumpToSection} />
 
-      {/* 2. Ultra-Clean Transparent Frame (No dark overlay so HD video shines at 100% brightness) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-10"
-        style={{
-          background:
-            "radial-gradient(circle at center, transparent 74%, rgba(248, 247, 242, 0.22) 100%)",
-        }}
-      />
-
-      {/* 3. Light Frosted Top Navbar & Bottom Scroll Cue */}
-      <NavbarHero
-        onNavigate={handleNavigateToProgress}
-        onJumpToSection={handleJumpToSection}
-      />
-
-      {/* 4. Scroll-Driven Light Glassmorphism Story Cards & Floating Chapter Dots */}
-      <SolarTimelineOverlays
-        progress={scrollProgress}
-        onSelectChapter={handleNavigateToProgress}
-      />
-
-      {/* 5. Tall Scroll Scrubbing Track */}
-      <section
-        ref={scrollContainerRef}
-        aria-label="SOURDOOT MSKVA Eco Energy Walkthrough"
-        className="relative z-0 h-[750vh] w-full"
-      />
-
-      {/* 6. Light Sunlit Post-Walkthrough Content: About, Mentor, Products, Contact & Footer */}
+      {/* 2. Real-Time Post-Hero Content */}
       <div className="relative z-30 border-t border-[#0f1f18]/10 bg-[#f8f7f2]">
-        {/* ABOUT & MENTOR SECTION */}
+        {/* PM SURYA GHAR SUBSIDY BANNER */}
+        <section className="bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 px-6 py-5 text-[#0f1f18]">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+            <div className="text-sm sm:text-base font-semibold">
+              सोलर लगवाएं प्रधानमंत्री सूर्यघर योजना के अंतर्गत{" "}
+              <span className="rounded-full bg-white/90 px-2.5 py-0.5 font-bold text-emerald-700">
+                ₹78,000/-
+              </span>{" "}
+              तक की सब्सिडी का लाभ लें!
+            </div>
+            <a
+              href="https://wa.me/918109007361?text=Hello%20Mr.%20Abhishek%20Pare%2C%20I%20want%20details%20about%20PM%20Surya%20Ghar%20%E2%82%B978%2C000%20Solar%20Subsidy."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-[#0f1f18] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-transform hover:scale-105"
+            >
+              Claim Subsidy →
+            </a>
+          </div>
+        </section>
+
+        {/* ABOUT, AWARD & MENTOR SECTION */}
         <section
           id="about-sourdoot"
-          className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28"
+          className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-24"
         >
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600">
-                About SOURDOOT · MSKVA ECO ENERGY
-              </p>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-[#0f1f18]">
-                The Best Solar Manufacturer in Indore
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/25 bg-emerald-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-700">
+                🏆 Awarded Best Solar EPC Company — Harda District
+              </div>
+              <h2 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-[#0f1f18]">
+                SOURDOOT – MSKVA ECO ENERGY
               </h2>
-              <p className="mt-6 text-sm sm:text-base leading-relaxed text-[#0f1f18]/80">
-                <strong className="font-semibold text-[#0f1f18]">
-                  SOURDOOT - MSKVA ECO ENERGY
-                </strong>{" "}
-                is a leading manufacturer in the solar energy sector, dedicated to
-                manufacturing cutting-edge Solar Home Lighting Systems, Solar
-                Street Lights, Solar Water Pumps, Charge Controller Units, and
-                delivering comprehensive Rooftop Solar Solutions for both
-                on-grid and off-grid systems.
+              <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-600">
+                Indore · Khirkiya · Harda · Shajapur
               </p>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#0f1f18]/75">
-                Our commitment lies in advancing clean energy adoption across
-                Indore and Madhya Pradesh by providing reliable, efficient, and
-                cost-effective solar solutions tailored for residential,
-                commercial, agricultural, and industrial needs.
+              <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#0f1f18]/80">
+                Leading solar manufacturer and EPC company in Madhya Pradesh
+                specializing in <strong>Solar Home Lighting Systems</strong>,{" "}
+                <strong>Solar Street Lights</strong>,{" "}
+                <strong>Solar Water Pumps</strong>,{" "}
+                <strong>Charge Controller Units</strong>,{" "}
+                <strong>Fire-Protected ACDB/DCDB Boxes</strong>, and{" "}
+                <strong>On-Grid / Off-Grid Rooftop Solar Plants</strong>.
+              </p>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#0f1f18]/75">
+                From residential PM Surya Ghar subsidy systems to 80 kW+
+                industrial rooftop plants with DG synchronization and zero
+                export devices, every project is engineered for maximum output
+                and long-term savings.
               </p>
             </div>
 
-            {/* Interactive Hover Mentor Card: Mr. Abhishek Pare */}
+            {/* Mentor Card: Mr. Abhishek Pare */}
             <div className="group lg:col-span-5 rounded-3xl border border-amber-500/25 bg-white p-7 sm:p-8 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-amber-500/50 hover:shadow-[0_24px_48px_rgba(217,119,6,0.12)]">
               <span className="inline-block rounded-full border border-amber-500/30 bg-amber-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-amber-700 transition-colors group-hover:bg-amber-500 group-hover:text-white">
-                About Our Mentor
+                Director &amp; Mentor
               </span>
               <h3 className="mt-4 text-2xl font-semibold text-[#0f1f18]">
                 Mr. Abhishek Pare
               </h3>
               <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
-                15+ Years in Solar Energy Domain
+                Director at MSKVA ECO ENERGY · 15+ Years Exp.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#0f1f18]/75">
-                Our journey is guided by the expertise of Mr. Abhishek Pare, an
-                industry veteran with a remarkable 15 years of experience in the
-                solar energy domain. His vision and leadership have propelled
-                SOURDOOT - MSKVA ECO ENERGY to the forefront of solar
-                manufacturing and sustainable innovation.
+                Guided by 15 years of hands-on leadership in the solar energy
+                domain, Mr. Abhishek Pare has propelled SOURDOOT – MSKVA ECO
+                ENERGY to the forefront of solar manufacturing and rooftop EPC
+                across Indore, Harda, Khirkiya, and Shajapur.
               </p>
+              <a
+                href="tel:+918109007361"
+                className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-700 hover:text-emerald-700"
+              >
+                Direct Call: +91 8109007361 →
+              </a>
             </div>
           </div>
         </section>
 
-        {/* PRODUCT RANGE SECTION WITH HOVER ELEVATION & ARROW MOTION */}
+        {/* REAL PROJECT HIGHLIGHTS */}
+        <section className="border-t border-[#0f1f18]/10 bg-white px-6 py-16 sm:px-10">
+          <div className="mx-auto max-w-6xl">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600">
+              Proven Track Record
+            </p>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#0f1f18]">
+              Featured Solar Installations
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+              {PROJECT_HIGHLIGHTS.map((proj) => (
+                <div
+                  key={proj.capacity}
+                  className="rounded-2xl border border-[#0f1f18]/10 bg-[#f8f7f2] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-500/40 hover:bg-white hover:shadow-lg"
+                >
+                  <div className="text-3xl font-bold text-emerald-700">
+                    {proj.capacity}
+                  </div>
+                  <h3 className="mt-2 text-base font-semibold text-[#0f1f18]">
+                    {proj.type}
+                  </h3>
+                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-amber-600">
+                    {proj.location}
+                  </p>
+                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#0f1f18]/75">
+                    {proj.note}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FULL REAL-TIME PRODUCT CATALOG */}
         <section
           id="products-sourdoot"
-          className="border-t border-[#0f1f18]/10 bg-white px-6 py-20 sm:px-10 sm:py-28"
+          className="border-t border-[#0f1f18]/10 bg-[#f8f7f2] px-6 py-20 sm:px-10 sm:py-24"
         >
           <div className="mx-auto max-w-6xl">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600">
-                  Our Product Range
+                  Live Product Catalog
                 </p>
                 <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#0f1f18]">
-                  Engineered Solar Systems &amp; Manufacturing
+                  Products &amp; Indicative Pricing
                 </h2>
               </div>
-              <span className="text-xs font-medium text-[#0f1f18]/60">
-                Residential · Commercial · Industrial · Agricultural
-              </span>
+              <a
+                href="https://www.sourdoot.com/all-products/1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 hover:underline"
+              >
+                View Official Store →
+              </a>
             </div>
 
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {PRODUCTS.map((item) => (
                 <div
                   key={item.title}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-[#0f1f18]/10 bg-[#f8f7f2] p-6 transition-all duration-300 hover:-translate-y-2 hover:border-amber-500/45 hover:bg-white hover:shadow-[0_20px_40px_rgba(15,31,24,0.08)]"
+                  className="group relative flex flex-col justify-between rounded-2xl border border-[#0f1f18]/10 bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:border-amber-500/45 hover:shadow-[0_20px_40px_rgba(15,31,24,0.08)]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-600">
                         {item.category}
                       </span>
-                      <span className="rounded-full border border-[#0f1f18]/10 bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#0f1f18]/75 transition-colors group-hover:border-emerald-500/30 group-hover:bg-emerald-50 group-hover:text-emerald-700">
+                      <span className="rounded-full border border-[#0f1f18]/10 bg-[#f8f7f2] px-2.5 py-0.5 text-[10px] font-medium text-[#0f1f18]/75 transition-colors group-hover:border-emerald-500/30 group-hover:bg-emerald-50 group-hover:text-emerald-700">
                         {item.badge}
                       </span>
                     </div>
@@ -315,19 +381,53 @@ export default function HomePage() {
                   <div className="mt-6 pt-4 border-t border-[#0f1f18]/10 flex items-center justify-between">
                     <a
                       href={`https://wa.me/918109007361?text=${encodeURIComponent(
-                        `Hello SOURDOOT - MSKVA ECO ENERGY, I am interested in ${item.title}.`
+                        `Hello SOURDOOT - MSKVA ECO ENERGY, I want a quote for ${item.title}.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-amber-600 transition-colors group-hover:text-emerald-700"
                     >
-                      <span>Enquire on WhatsApp</span>
+                      <span>Get Quote on WhatsApp</span>
                       <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">
                         →
                       </span>
                     </a>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 2nd Scroll-Locked Tower Ride Showcase (Sourdoot Real Data + Corner Pop-ups) */}
+        <SourdootTowerRide />
+
+        {/* LATEST 2026 UPDATES */}
+        <section className="border-t border-[#0f1f18]/10 bg-white px-6 py-20 sm:px-10">
+          <div className="mx-auto max-w-6xl">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-600">
+              Latest News &amp; 2026 Milestones
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#0f1f18]">
+              Recent Installations &amp; Updates
+            </h2>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {LATEST_UPDATES.map((post) => (
+                <article
+                  key={post.title}
+                  className="rounded-2xl border border-[#0f1f18]/10 bg-[#f8f7f2] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:bg-white hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
+                    <span className="text-emerald-700">{post.tag}</span>
+                    <span className="text-[#0f1f18]/50">{post.date}</span>
+                  </div>
+                  <h3 className="mt-2.5 text-sm sm:text-base font-semibold text-[#0f1f18]">
+                    {post.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#0f1f18]/70">
+                    {post.description}
+                  </p>
+                </article>
               ))}
             </div>
           </div>
@@ -345,23 +445,23 @@ export default function HomePage() {
                   Contact Us · Indore
                 </p>
                 <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#0f1f18]">
-                  Connect With SOURDOOT - MSKVA ECO ENERGY
+                  Connect With SOURDOOT – MSKVA ECO ENERGY
                 </h2>
 
                 <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#0f1f18]/10 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-md">
+                  <div className="rounded-2xl border border-[#0f1f18]/10 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-md">
                     <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#0f1f18]/50">
                       Phone &amp; Landline
                     </div>
                     <a
                       href="tel:+918109007361"
-                      className="mt-2 block text-base font-semibold text-[#0f1f18] transition-colors hover:text-amber-600"
+                      className="mt-2 block text-base font-semibold text-[#0f1f18] hover:text-amber-600"
                     >
                       +91 8109007361
                     </a>
                     <a
                       href="tel:08048034116"
-                      className="mt-1 block text-sm font-medium text-[#0f1f18]/75 transition-colors hover:text-amber-600"
+                      className="mt-1 block text-sm font-medium text-[#0f1f18]/75 hover:text-amber-600"
                     >
                       08048034116
                     </a>
@@ -370,7 +470,7 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-[#0f1f18]/10 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-md">
+                  <div className="rounded-2xl border border-[#0f1f18]/10 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-md">
                     <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#0f1f18]/50">
                       Email &amp; Hours
                     </div>
@@ -385,7 +485,7 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="sm:col-span-2 rounded-2xl border border-[#0f1f18]/10 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-md">
+                  <div className="sm:col-span-2 rounded-2xl border border-[#0f1f18]/10 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-md">
                     <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#0f1f18]/50">
                       Manufacturing &amp; Office Address
                     </div>
@@ -398,7 +498,7 @@ export default function HomePage() {
               </div>
 
               {/* Live WhatsApp & Newsletter Box */}
-              <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-[#0f1f18]/10 bg-white p-6 sm:p-8 shadow-sm transition-all duration-300 hover:shadow-lg">
+              <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-[#0f1f18]/10 bg-white p-6 sm:p-8 shadow-sm">
                 <div>
                   <span className="inline-flex items-center gap-2 rounded-full border border-emerald-600/25 bg-emerald-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-700">
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -408,8 +508,9 @@ export default function HomePage() {
                     Get Instant Solar Consultation
                   </h3>
                   <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#0f1f18]/70">
-                    Connect over WhatsApp to discuss rooftop solar capacity,
-                    industrial pricing, or custom solar manufacturing in Indore.
+                    Connect over WhatsApp for rooftop solar pricing, PM Surya
+                    Ghar subsidy filing, or industrial solar surveys in Indore,
+                    Harda, Khirkiya &amp; Shajapur.
                   </p>
 
                   <a
@@ -447,26 +548,33 @@ export default function HomePage() {
                   </div>
                   {subscribed && (
                     <p className="mt-2 text-xs font-medium text-emerald-700">
-                      Thank you for subscribing to SOURDOOT - MSKVA ECO ENERGY!
+                      Thank you for subscribing to SOURDOOT – MSKVA ECO ENERGY!
                     </p>
                   )}
                 </form>
               </div>
             </div>
 
-            {/* Bottom Footer Bar */}
             <footer className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#0f1f18]/10 pt-8 text-xs text-[#0f1f18]/60">
               <div>
-                © 2026 SOURDOOT - MSKVA ECO ENERGY · Indore, India · All Rights
+                © 2026 SOURDOOT – MSKVA ECO ENERGY · Indore, India · All Rights
                 Reserved.
               </div>
               <div className="flex items-center gap-6">
+                <a
+                  href="https://www.sourdoot.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#0f1f18]"
+                >
+                  sourdoot.com
+                </a>
                 <button
                   type="button"
-                  onClick={() => handleNavigateToProgress(0)}
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                   className="font-semibold text-amber-700 transition-transform duration-300 hover:-translate-y-0.5 hover:underline"
                 >
-                  Back to Top Walkthrough ↑
+                  Back to Top ↑
                 </button>
               </div>
             </footer>
